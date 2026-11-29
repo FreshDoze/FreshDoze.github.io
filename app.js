@@ -1135,6 +1135,36 @@
       }
     });
 
+    function closeVolMenus() {
+      $('cartBody').querySelectorAll('[data-vol-menu]').forEach((m) => { m.hidden = true; });
+      // прибрати «винесені» меню з body
+      document.querySelectorAll('body > .cv-menu').forEach((m) => m.remove());
+    }
+
+    // меню обʼєму — поверх усього, щоб не різалось краєм вікна і без скролу
+    function placeVolMenu(menu, btn) {
+      const r = btn.getBoundingClientRect();
+      // виносимо в body: усередині діалогу fixed рахується від діалогу (transform)
+      document.body.appendChild(menu);
+      menu.hidden = false;
+      menu.style.position = 'fixed';
+      menu.style.maxHeight = 'none';
+      menu.style.overflow = 'visible';
+      menu.style.top = '0px';
+      menu.style.left = '0px';
+      const mr = menu.getBoundingClientRect();
+      const vw = window.innerWidth, vh = window.innerHeight;
+      let left = r.left;
+      if (left + mr.width > vw - 8) left = Math.max(8, vw - 8 - mr.width);
+      let top = r.bottom + 6;
+      if (top + mr.height > vh - 8) top = Math.max(8, r.top - mr.height - 6);
+      menu.style.left = Math.round(left) + 'px';
+      menu.style.top = Math.round(top) + 'px';
+    }
+
+    $('cartBody').addEventListener('scroll', closeVolMenus, { passive: true });
+    window.addEventListener('resize', closeVolMenus);
+
     $('cartBody').addEventListener('click', (e) => {
       const open = e.target.closest('[data-vol-open]');
       if (open) {
@@ -1142,28 +1172,32 @@
         const menu = Array.from($('cartBody').querySelectorAll('[data-vol-menu]'))
           .find((m) => m.dataset.volMenu === key);
         const wasHidden = menu && menu.hidden;
-        $('cartBody').querySelectorAll('[data-vol-menu]').forEach((m) => { m.hidden = true; });
-        if (menu) {
-          menu.hidden = !wasHidden;
-          if (!menu.hidden && menu.scrollIntoView) menu.scrollIntoView({ block: 'nearest' });
+        closeVolMenus();
+        if (menu && wasHidden) {
+          menu.hidden = false;
+          placeVolMenu(menu, open);
         }
         return;
       }
+    });
+
+    // вибір обʼєму: меню живе в body, тому слухаємо document
+    document.addEventListener('click', (e) => {
       const pick = e.target.closest('[data-vol-pick]');
-      if (pick) {
-        const item = state.cart.find((i) => i.key === pick.dataset.volPick);
-        if (!item) return;
-        const ml = Number(pick.dataset.ml);
-        if (!ml) return;
-        const p = productFor(item);
-        const unit = p ? priceFor(p, ml) : item.unit;
-        const base = item.base || item.key.slice(0, item.key.lastIndexOf('|'));
-        item.base = base;
-        item.ml = ml;
-        item.unit = unit;
-        item.key = `${base}|${ml}|${Date.now()}`;
-        saveCart(); updateCartUI();
-      }
+      if (!pick) return;
+      const item = state.cart.find((i) => i.key === pick.dataset.volPick);
+      if (!item) return;
+      const ml = Number(pick.dataset.ml);
+      if (!ml) return;
+      const p = productFor(item);
+      const unit = p ? priceFor(p, ml) : item.unit;
+      const base = item.base || item.key.slice(0, item.key.lastIndexOf('|'));
+      item.base = base;
+      item.ml = ml;
+      item.unit = unit;
+      item.key = `${base}|${ml}|${Date.now()}`;
+      closeVolMenus();
+      saveCart(); updateCartUI();
     });
 
 
