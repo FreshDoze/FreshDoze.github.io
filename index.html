@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=52">
+<link rel="stylesheet" href="styles.css?v=53">
 </head>
 <body>
 <a class="skip" href="#catalog">До каталогу</a>
@@ -116,7 +116,8 @@
         <p class="empty-text">Спробуйте інший бренд, аромат або категорію.</p>
       </div>
       <div class="more-wrap">
-        <button class="btn btn-outline" id="moreBtn" type="button" hidden>Показати ще</button>
+        <div class="load-sentinel" id="loadSentinel" aria-hidden="true"></div>
+        <p class="load-state" id="loadState" hidden></p>
       </div>
     </div>
   </section>
@@ -171,13 +172,6 @@
           <p class="modal-label">Обʼєм</p>
           <div class="vol-grid" id="modalVols" role="group" aria-label="Обʼєм"></div>
         </div>
-
-        <div class="modal-block modal-buy" hidden>
-          <div class="modal-total">
-            <span>Разом</span>
-            <strong id="modalTotal">0 ₴</strong>
-          </div>
-        </div>
       </div>
       <div class="product-cta">
         <button class="btn btn-primary" id="modalAdd" type="button">Додати в кошик</button>
@@ -214,6 +208,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
 
-<script src="app.js?v=52"></script>
+<script src="app.js?v=53"></script>
 </body>
 </html>

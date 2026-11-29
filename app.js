@@ -18,7 +18,8 @@
   const $ = (id) => document.getElementById(id);
   const grid = $('grid');
   const empty = $('empty');
-  const moreBtn = $('moreBtn');
+  const loadState = $('loadState');
+  const loadSentinel = $('loadSentinel');
   const resultCount = $('resultCount');
   const updatedEl = $('updated');
   const searchInput = $('searchInput');
@@ -519,34 +520,55 @@
     try { localStorage.setItem(VIEW_KEY, state.view); } catch (e) {}
   }
 
-  let lastGridSig = '';
-  function gridSignature(slice) {
-    return [state.view, state.cat, state.type, state.price, state.brand, state.sort, state.query, state.limit].join('|') +
-      '#' + slice.map((p) => `${p._id}:${p.priceMl}:${p._image}:${p.stock}:${p._cat}:${p._type}`).join(',');
-  }
+  // підпис: скільки карток уже намальовано (для догрузки без перемальовування)
+  let renderedCount = 0;
+  let renderedKey = '';
 
   function renderGrid() {
     hideSkeleton();
     const list = state.filtered;
     const slice = list.slice(0, state.limit);
 
-    // якщо на екрані вже те саме — не перемальовуємо (уникаємо блимання)
-    const sig = gridSignature(slice);
-    if (sig === lastGridSig && grid.children.length === slice.length) {
-      empty.hidden = list.length !== 0;
-      moreBtn.hidden = list.length <= state.limit;
+    // змінились фільтри/сортування/вигляд → перемальовуємо з нуля
+    const key = [state.view, state.cat, state.type, state.price, state.brand, state.sort, state.query].join('|');
+    if (key !== renderedKey) {
+      renderedKey = key;
+      renderedCount = 0;
+      grid.innerHTML = slice.map(cardHtml).join('');
+      renderedCount = slice.length;
       applyView();
-      return;
+      resultCount.textContent = `${list.length} ${plural(list.length, 'аромат', 'аромати', 'ароматів')}`;
+      grid.querySelectorAll('img[data-ph]').forEach((img) => {
+        img.addEventListener('error', () => { img.src = 'images/placeholder.svg'; }, { once: true });
+      });
+      grid.classList.remove('grid-in');
+      void grid.offsetWidth; // перезапуск fade-in
+      grid.classList.add('grid-in');
+    } else if (slice.length > renderedCount) {
+      // догружаємо лише нові картки — без перемальовування показаних
+      const tail = slice.slice(renderedCount);
+      grid.insertAdjacentHTML('beforeend', tail.map(cardHtml).join(''));
+      renderedCount = slice.length;
+      grid.querySelectorAll('img[data-ph]').forEach((img) => {
+        img.addEventListener('error', () => { img.src = 'images/placeholder.svg'; }, { once: true });
+      });
     }
-    lastGridSig = sig;
-    grid.innerHTML = slice.map(cardHtml).join('');
+
     empty.hidden = list.length !== 0;
-    moreBtn.hidden = list.length <= state.limit;
-    applyView();
-    resultCount.textContent = `${list.length} ${plural(list.length, 'аромат', 'аромати', 'ароматів')}`;
-    grid.querySelectorAll('img[data-ph]').forEach((img) => {
-      img.addEventListener('error', () => { img.src = 'images/placeholder.svg'; }, { once: true });
-    });
+    const done = list.length <= state.limit;
+    updateLoadState(done, list.length);
+  }
+
+  function updateLoadState(done, total) {
+    const el = $('loadState');
+    if (!el) return;
+    if (total === 0) { el.hidden = true; return; }
+    if (done) {
+      el.hidden = false;
+      el.textContent = `Усе показано · ${total} ${plural(total, 'аромат', 'аромати', 'ароматів')}`;
+    } else {
+      el.hidden = true; // під час прокрутки підпис не показуємо — довантажуємо мовчки
+    }
   }
 
   function cardHtml(p) {
@@ -722,13 +744,11 @@
     $('modalVols').innerHTML = vols.map((ml) =>
       `<button class="vol${ml === vol ? ' active' : ''}" type="button" data-mvol="${ml}" aria-pressed="${ml === vol}">${ml} мл</button>`
     ).join('');
-    $('modalTotal').textContent = money(priceFor(p, vol));
     $('modalAdd').textContent = `Додати в кошик · ${money(priceFor(p, vol))}`;
   }
   function updateModalTotals() {
     const { id, vol } = state.modal;
     const p = state.products[id];
-    $('modalTotal').textContent = money(priceFor(p, vol));
     $('modalAdd').textContent = `Додати в кошик · ${money(priceFor(p, vol))}`;
     $('modalVols').querySelectorAll('[data-mvol]').forEach((b) => {
       const on = Number(b.dataset.mvol) === vol;
@@ -967,7 +987,24 @@
     typeFilter.addEventListener('change', () => { state.type = typeFilter.value; apply(true); });
     priceFilter.addEventListener('change', () => { state.price = priceFilter.value; apply(true); });
     sortFilter.addEventListener('change', () => { state.sort = sortFilter.value; apply(true); });
-    moreBtn.addEventListener('click', () => { state.limit += PAGE; renderGrid(); });
+
+    // ⏬ нескінченна прокрутка: коли якір у зоні видимості — довантажуємо наступні
+    let loadingMore = false;
+    if ('IntersectionObserver' in window && loadSentinel) {
+      const io = new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        if (loadingMore) return;
+        if (state.limit >= state.filtered.length) { updateLoadState(true, state.filtered.length); return; }
+        loadingMore = true;
+        const next = Math.min(state.limit + PAGE, state.filtered.length);
+        requestAnimationFrame(() => {
+          state.limit = next;
+          renderGrid();
+          loadingMore = false;
+        });
+      }, { rootMargin: '600px 0px' });
+      io.observe(loadSentinel);
+    }
 
     $('viewGrid').addEventListener('click', () => { state.view = 'grid'; applyView(); });
     $('viewList').addEventListener('click', () => { state.view = 'list'; applyView(); });

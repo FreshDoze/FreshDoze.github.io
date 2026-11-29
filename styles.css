@@ -55,7 +55,6 @@ a{color:inherit;text-decoration:none}
   line-height:1;
 }
 .top-actions{display:flex;align-items:center;gap:20px}
-.top-note{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:600}
 .cart-btn{align-items:center;line-height:1;
   border:1px solid var(--line);
   background:var(--paper);
@@ -87,7 +86,6 @@ a{color:inherit;text-decoration:none}
   font-family:var(--serif);font-weight:500;font-size:clamp(38px,5.2vw,64px);
   line-height:1.02;letter-spacing:-.035em;
 }
-.lede{margin:16px 0 0;max-width:520px;color:var(--ink-soft);font-size:13px;line-height:1.7}
 
 /* ---------- controls ---------- */
 .controls{padding:12px 0 0}
@@ -174,10 +172,6 @@ a{color:inherit;text-decoration:none}
   aspect-ratio:4/5;background:#fff;overflow:hidden;border-radius:0;
 }
 .card-media img{width:100%;height:100%;object-fit:contain;padding:0}
-.card-media .ph{
-  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
-  font-family:var(--serif);font-size:30px;color:#c2b6a6;
-}
 .card-body{padding:12px 2px 0}
 .card-brand{margin:0;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
 .card-name{
@@ -227,7 +221,12 @@ a{color:inherit;text-decoration:none}
 .sk-line.w40{width:40%}
 .sk-line.w80{width:80%}
 @keyframes sk{from{background-position:100% 0}to{background-position:-100% 0}}
-.more-wrap{display:flex;justify-content:center;padding:34px 0 0}
+.grid{opacity:1}
+.grid.grid-in{animation:gridIn .18s var(--ease) both}
+@keyframes gridIn{from{opacity:0}to{opacity:1}}
+.more-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 0 0}
+.load-sentinel{height:1px;width:100%}
+.load-state{font-size:11px;color:var(--muted);margin:0}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   border:1px solid transparent;border-radius:5px;padding:0 16px;height:42px;
@@ -245,7 +244,6 @@ a{color:inherit;text-decoration:none}
 /* ---------- footer ---------- */
 .footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 calc(30px + env(safe-area-inset-bottom))}
 .footer-in{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
-.footer-brand{font-family:var(--serif);font-size:19px;font-weight:600}
 .footer-in{gap:10px}
 .fcard{display:flex;align-items:center;gap:9px;flex:0 1 300px;min-width:0;
   border:1px solid var(--line);border-radius:8px;padding:9px 11px;color:inherit;
@@ -257,11 +255,9 @@ a.fcard:hover{border-color:var(--accent)}
 .fcard-ic--stroke{fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
 .fcard-ar{margin-left:auto;color:var(--muted);font-size:13px;flex:0 0 auto}
-.tg-ic{width:22px;height:22px;fill:var(--accent);flex:0 0 auto}
 .tg-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
 .footer .tg-tx b{font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 .footer .tg-tx span{font-size:10px;color:var(--muted);line-height:1.5;text-decoration:none}
-.tg-ar{margin-left:auto;font-size:15px;color:var(--muted);flex:0 0 auto}
 .footer p{margin:0;color:var(--muted);font-size:11px;line-height:1.7;flex:1;min-width:240px;max-width:560px}
 .footer a{font-size:11px;font-weight:700;color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
 
@@ -321,13 +317,6 @@ dialog .close:focus-visible{outline:none}
 .modal-label{margin:0 0 7px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
 .vol-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .vol-grid .vol{height:38px;font-size:12px}
-.modal-buy{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:16px;padding-bottom:10px}
-.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:5px;height:38px;overflow:hidden}
-.qty button{width:34px;height:100%;border:0;background:transparent;font-size:17px;line-height:1;color:var(--ink-soft)}
-.qty span{min-width:28px;text-align:center;font-size:12px;font-weight:700}
-.modal-total{text-align:right}
-.modal-total span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
-.modal-total strong{font-size:22px;letter-spacing:-.02em}
 .product-cta{padding:12px 30px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:0 0 auto}
 .product-cta .btn{width:100%;height:46px}
 
@@ -350,7 +339,6 @@ dialog .close:focus-visible{outline:none}
 .cart-thumb img{width:100%;height:100%;object-fit:contain;padding:5px}
 .cart-name{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .cart-aroma{font-size:13px;font-weight:600;line-height:1.35;margin-top:2px}
-.cart-meta{font-size:11px;color:var(--muted);margin-top:3px}
 .cart-line{text-align:right;font-size:13px;font-weight:700;white-space:nowrap}
 .cart-main{min-width:0}
 .cv{position:relative;margin-top:6px}
@@ -373,19 +361,7 @@ dialog .close:focus-visible{outline:none}
 }
 .cv-opt.on{background:var(--accent-soft);color:var(--accent-dark)}
 .cv-opt:hover{background:#f3f3f1}
-.cart-vol{
-  width:100%;margin-top:6px;height:30px;border:1px solid var(--line);border-radius:5px;
-  background:#fff;color:var(--ink-soft);font-size:11.5px;font-weight:600;padding:0 8px;
-  -webkit-appearance:none;appearance:none;cursor:pointer;
-  background-image:linear-gradient(45deg,transparent 50%,#9a9a96 50%),linear-gradient(135deg,#9a9a96 50%,transparent 50%);
-  background-position:calc(100% - 15px) 13px,calc(100% - 10px) 13px;
-  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
-}
-.cart-vol:focus{outline:none;border-color:var(--accent)}
 .cart-remove{border:0;background:transparent;color:#a79d91;font-size:10px;font-weight:600;margin-top:6px;padding:0;text-decoration:underline;text-underline-offset:2px}
-.cart-qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;height:26px;margin-top:6px}
-.cart-qty button{width:24px;height:100%;border:0;background:transparent;font-size:14px;line-height:1}
-.cart-qty span{min-width:20px;text-align:center;font-size:11px;font-weight:700}
 .cart-foot{padding:14px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface)}
 .cart-sum{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .cart-sum span{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700;align-self:center}
@@ -403,7 +379,6 @@ dialog .close:focus-visible{outline:none}
 .clear-cart-all:hover{border-color:#f3c7c7;background:#fff7f7}
 .cart-actions{display:flex;flex-direction:column;gap:7px}
 .cart-actions .btn{width:100%;height:42px}
-.cart-hint{margin:9px 0 0;font-size:10px;line-height:1.55;color:var(--muted)}
 .cart-empty{padding:36px 4px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
 .cart-empty strong{display:block;font-family:var(--serif);font-size:22px;font-weight:500;color:var(--ink);margin-bottom:5px}
 
@@ -429,13 +404,12 @@ dialog .close:focus-visible{outline:none}
   .intro{padding:28px 0 14px}
   .intro .eyebrow{margin-bottom:8px}
   .intro h1{font-size:clamp(40px,4.2vw,52px)}
-  .lede{margin-top:10px;font-size:12px}
   .controls{padding-top:6px}
   .cats{margin-top:14px}
   .filters{margin-top:12px}
   .catalog-wrap{padding-top:20px}
   .grid{gap:28px 22px}
-  .card-media{aspect-ratio:1/1}
+  .card-media{aspect-ratio:4/5}
 }
 @media (min-width:900px){
   .cart-panel{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr);max-height:min(86dvh,860px)}
@@ -493,16 +467,13 @@ dialog .close:focus-visible{outline:none}
   .clear-cart{padding:0 0 6px;font-size:10.5px}
   .cart-actions{gap:6px}
   .cart-actions .btn{height:38px;font-size:12px}
-  .cart-hint{display:none}
   .cart-item{padding:10px 0;gap:9px}
   .cart-aroma{font-size:12.5px}
   .cart-thumb{width:44px;height:54px}
-  .top-note{display:none}
   .cart-btn{align-items:center;line-height:1;height:38px;padding:0 10px 0 9px;gap:6px}
   .cart-icon{width:18px;height:18px}
   .cart-mini-sum{font-size:11.5px}
   .intro{padding:30px 0 18px}
-  .lede{font-size:12px;line-height:1.65}
   .topbar-in{height:58px}
   .brand{font-size:25px}
   .controls{padding-top:10px}
