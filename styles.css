@@ -378,12 +378,13 @@ dialog .close:focus-visible{outline:none}
 .cv-btn span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cv-ar{color:var(--muted);font-size:10px;flex:0 0 auto}
 .cv-menu{
-  position:fixed;left:0;top:0;z-index:120;
-  min-width:0;width:auto;max-width:320px;
-  background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 16px 34px rgba(0,0,0,.16);
-  padding:5px;
+  position:absolute;left:0;top:calc(100% + 4px);z-index:120;
+  min-width:0;width:max-content;max-width:min(100%,260px);
+  background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 26px rgba(0,0,0,.14);
+  max-height:none;overflow:visible;padding:4px;
   animation:menuIn .14s var(--ease) both;
 }
+.cv-menu.up{top:auto;bottom:calc(100% + 4px)}
 @keyframes menuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 .cv-menu[hidden]{display:none}
 .cv-opt{
