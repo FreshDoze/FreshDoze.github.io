@@ -12,13 +12,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=53">
+<link rel="stylesheet" href="styles.css?v=54">
 </head>
 <body>
 <a class="skip" href="#catalog">До каталогу</a>
 
 <header class="topbar">
   <div class="wrap topbar-in">
+    <button class="burger" id="burgerBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="sideMenu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <a class="brand" href="./" aria-label="Freshdoze — на головну">Freshdoze</a>
     <div class="top-actions">
       <button class="cart-btn" id="cartBtn" type="button" aria-haspopup="dialog" aria-label="Кошик">
@@ -119,12 +122,44 @@
         <div class="load-sentinel" id="loadSentinel" aria-hidden="true"></div>
         <p class="load-state" id="loadState" hidden></p>
       </div>
+      <div class="end-block" id="endBlock" hidden>
+        <a class="fcard tg-cta" href="https://t.me/FreshDozeClub" target="_blank" rel="noopener">
+          <svg class="fcard-ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.6 4.3 3.4 11.2c-.9.3-.9 1.5 0 1.8l4.5 1.5 1.7 5.2c.2.7 1.1.9 1.6.3l2.4-2.6 4.5 3.3c.6.5 1.5.1 1.6-.6l3-14.2c.2-.8-.6-1.5-1.4-1.2z"/>
+          </svg>
+          <span class="tg-tx">
+            <b>Telegram-канал</b>
+            <span>Фото, новинки, акції</span>
+          </span>
+          <span class="fcard-ar" aria-hidden="true">→</span>
+        </a>
+        <div class="fcard">
+          <svg class="fcard-ic fcard-ic--stroke" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>
+          </svg>
+          <span class="tg-tx">
+            <b>Доставка</b>
+            <span>Нова пошта — щодня, крім неділі<br>Укрпошта — пн, ср, пт<br>Відправляємо з Хмельницького</span>
+          </span>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="wrap footer-in">
+    <span class="copyright">Freshdoze · 2026</span>
+  </div>
+</footer>
+
+<div class="side-backdrop" id="sideBackdrop" hidden></div>
+<aside class="side-menu" id="sideMenu" aria-label="Меню" aria-hidden="true">
+  <div class="side-head">
+    <span class="side-brand">Freshdoze</span>
+    <button class="close side-close" id="sideClose" type="button" aria-label="Закрити меню">✕</button>
+  </div>
+  <nav class="side-nav">
     <a class="fcard tg-cta" href="https://t.me/FreshDozeClub" target="_blank" rel="noopener">
       <svg class="fcard-ic" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M21.6 4.3 3.4 11.2c-.9.3-.9 1.5 0 1.8l4.5 1.5 1.7 5.2c.2.7 1.1.9 1.6.3l2.4-2.6 4.5 3.3c.6.5 1.5.1 1.6-.6l3-14.2c.2-.8-.6-1.5-1.4-1.2z"/>
@@ -144,8 +179,9 @@
         <span>Нова пошта — щодня, крім неділі<br>Укрпошта — пн, ср, пт<br>Відправляємо з Хмельницького</span>
       </span>
     </div>
-  </div>
-</footer>
+    <p class="side-note">Більше розділів зʼявляться тут згодом.</p>
+  </nav>
+</aside>
 
 
 <dialog class="sheet product-dialog" id="productDialog" aria-labelledby="productTitle">
@@ -208,6 +244,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
 
-<script src="app.js?v=53"></script>
+<script src="app.js?v=54"></script>
 </body>
 </html>

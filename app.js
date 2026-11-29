@@ -562,13 +562,20 @@
   function updateLoadState(done, total) {
     const el = $('loadState');
     if (!el) return;
-    if (total === 0) { el.hidden = true; return; }
+    if (total === 0) { el.hidden = true; updateEndBlock(false); return; }
     if (done) {
       el.hidden = false;
       el.textContent = `Усе показано · ${total} ${plural(total, 'аромат', 'аромати', 'ароматів')}`;
+      updateEndBlock(true);
     } else {
       el.hidden = true; // під час прокрутки підпис не показуємо — довантажуємо мовчки
+      updateEndBlock(false);
     }
+  }
+
+  function updateEndBlock(show) {
+    const el = $('endBlock');
+    if (el) el.hidden = !show;
   }
 
   function cardHtml(p) {
@@ -1008,6 +1015,29 @@
 
     $('viewGrid').addEventListener('click', () => { state.view = 'grid'; applyView(); });
     $('viewList').addEventListener('click', () => { state.view = 'list'; applyView(); });
+
+    // 🍔 бокове меню
+    const sideMenu = $('sideMenu');
+    const sideBackdrop = $('sideBackdrop');
+    function openSideMenu() {
+      sideMenu.classList.add('open');
+      sideMenu.setAttribute('aria-hidden', 'false');
+      $('burgerBtn').setAttribute('aria-expanded', 'true');
+      sideBackdrop.hidden = false;
+      requestAnimationFrame(() => sideBackdrop.classList.add('show'));
+      document.body.classList.add('locked');
+    }
+    function closeSideMenu() {
+      sideMenu.classList.remove('open');
+      sideMenu.setAttribute('aria-hidden', 'true');
+      $('burgerBtn').setAttribute('aria-expanded', 'false');
+      sideBackdrop.classList.remove('show');
+      document.body.classList.remove('locked');
+      setTimeout(() => { sideBackdrop.hidden = true; }, 220);
+    }
+    $('burgerBtn').addEventListener('click', openSideMenu);
+    $('sideClose').addEventListener('click', closeSideMenu);
+    sideBackdrop.addEventListener('click', closeSideMenu);
     $('resetFilters').addEventListener('click', resetAllFilters);
     $('activeFilters').addEventListener('click', (e) => {
       const b = e.target.closest('[data-clear]');
